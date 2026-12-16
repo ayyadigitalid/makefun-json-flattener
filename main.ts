@@ -4,8 +4,10 @@ import { join } from 'node:path';
 type JsonValue = null | boolean | number | string | JsonValue[] | JsonObject;
 type JsonObject = { [key: string]: JsonValue };
 
+const NEEDS_QUOTE = /[",\n\r]/;
+
 function csvField(value: string): string {
-  if (value.includes(',') || value.includes('"') || value.includes('\n') || value.includes('\r')) {
+  if (NEEDS_QUOTE.test(value)) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
